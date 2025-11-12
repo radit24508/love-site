@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Untuk Si Doi 💖</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">Hai, Sayang 💕</h1>
+    <p class="lead">Kamu selalu di pikiranku — semoga hari ini kamu senyum terus.</p>
+
+    <div class="note">
+      <p>Setiap detik aku kirimkan sejuta harap agar kamu bahagia.</p>
+    </div>
+
+    <button id="loveBtn" class="btn">Kirim Cinta ❤️</button>
+  </main>
+
+  <div id="hearts"></div>
+
+  <script>
+    // bikin hati kecil terbang (simple)
+    function rand(min, max){ return Math.random()*(max-min)+min }
+
+    function createHeart(x){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.innerHTML = '❤';
+      h.style.left = (x ?? rand(5,95)) + 'vw';
+      const size = Math.floor(rand(18,48));
+      h.style.fontSize = size + 'px';
+      h.style.opacity = rand(0.6,1);
+      document.getElementById('hearts').appendChild(h);
+      // hapus setelah 7s
+      setTimeout(()=> h.remove(), 7000);
+    }
+
+    // terus-menerus muncul
+    const ticker = setInterval(()=> createHeart(), 450);
+
+    // tombol burst
+    document.getElementById('loveBtn').addEventListener('click', (e)=>{
+      const rect = e.target.getBoundingClientRect();
+      const centerX = (rect.left + rect.right)/2 / window.innerWidth * 100;
+      for(let i=0;i<16;i++) createHeart(centerX + rand(-8,8));
+    });
+
+    // bersihin interval pas pindah
+    window.addEventListener('beforeunload', ()=> clearInterval(ticker));
+  </script>
+</body>
+</html>

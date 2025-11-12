@@ -1,0 +1,66 @@
+/* styles.css */
+:root{
+  --bg1: #ffd8ec;
+  --bg2: #ffe6f8;
+  --pink: #ff5da2;
+  --muted: #7a3558;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color: #4a2136;
+}
+
+/* card tengah */
+.card{
+  width:340px;
+  background:rgba(255,255,255,0.95);
+  padding:26px;
+  border-radius:18px;
+  box-shadow: 0 10px 30px rgba(120,40,80,0.12);
+  text-align:center;
+}
+.title{color:var(--pink);font-size:24px;margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:12px;font-weight:600}
+.note{color:#76304a;font-size:14px;margin-bottom:14px}
+.btn{
+  background: linear-gradient(90deg,var(--pink), #ff84b8);
+  color:white;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,93,162,0.18);
+}
+
+/* container hati full-screen */
+#hearts{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+
+/* style dasar hati (menggunakan teks) */
+.heart{
+  position:absolute;
+  bottom:-10vh;
+  transform: translateY(0) rotate(-15deg);
+  will-change: transform, opacity;
+  animation: floatUp linear forwards;
+}
+
+/* variasi durasi lewat JS, tapi definisikan keyframes */
+@keyframes floatUp{
+  0%{transform: translateY(0) rotate(-15deg); opacity:0}
+  8%{opacity:1}
+  100%{transform: translateY(-120vh) rotate(25deg); opacity:0}
+}
+
+/* untuk setiap heart, JS akan mengatur font-size & left.
+   buat default animation-duration supaya ada fallback */
+.heart{animation-duration:7s}
+
+/* responsive */
+@media (min-width:720px){
+  .card{width:420px;padding:34px}
+  .title{font-size:30px}
+}
